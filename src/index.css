@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/*
+ * Bundled fonts (subsetted to printable ASCII plus · – — ’ →):
+ *   DSans = DM Sans (variable, OFL), DMono = Anonymous Pro (OFL),
+ *   DType = TeX Gyre Cursor Bold (GUST Font License) — the typewriter face on the sheets.
+ * The canvas code refers to these family names directly; keep them stable.
+ */
+@font-face {
+  font-family: DSans;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('./assets/fonts/DSans.ttf') format('truetype');
+}
+@font-face {
+  font-family: DType;
+  font-weight: 400;
+  font-display: block;
+  src: url('./assets/fonts/DType.otf') format('opentype');
+}
+@font-face {
+  font-family: DMono;
+  font-weight: 400;
+  font-display: block;
+  src: url('./assets/fonts/DMono.ttf') format('truetype');
+}
+
+@theme {
+  --font-sans: DSans, system-ui, sans-serif;
+  --font-mono: DMono, ui-monospace, monospace;
+  --font-type: DType, monospace;
+
+  --color-paper: rgb(229 225 218);
+  --color-ink: #1d1a17;
+  --color-plum: #2b2340;
+  --color-plum-hover: #3a2f55;
+  --color-violet: #5a46a6;
+  --color-muted: #4e4740;
+  --color-muted-soft: #5d564e;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  body {
+    @apply min-h-svh overflow-x-hidden;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-3 outline-violet;
+  }
+}
+
+@utility footer-link {
+  @apply text-ink underline decoration-ink/25 underline-offset-4 hover:text-violet hover:decoration-violet;
+}
