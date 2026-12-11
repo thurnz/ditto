@@ -6,12 +6,11 @@ Guidance for coding agents working on **The Daily Ditto**.
 
 A single-page "advice generator" hero. A photograph of a 1950s spirit duplicator (ditto machine) prints a fresh piece of advice onto a sheet of paper. The sheet feeds out of the rollers into the tray, still wet with violet ink, and the ink dries. New advice comes from the [Advice Slip API](https://api.adviceslip.com/).
 
-- **Design source of truth:** `docs/mockup/The Daily Ditto.html`, a self-contained HTML prototype with fonts and images inlined as base64. Treat it as read-only reference: when behavior or visuals are in doubt, match the mockup.
 - **Interactions:**
   - The **Print another** button prints one sheet.
   - After `CONFIG.autoPrintMs` (7 s) with no interaction, one sheet prints by itself.
   - Pressing the button during a print queues another turn.
-  - There is **no crank interaction**. The mockup's drag code is disabled there, and leaving it out is a deliberate decision. Don't add it back unless asked.
+  - There is **no crank interaction** (dragging the drum to print). Leaving it out is a deliberate decision. Don't add it back unless asked.
 
 ### Settled decisions
 
@@ -62,7 +61,7 @@ src/
     advice.ts           Advice Slip API client and prefetch queue with local fallback
     issue.ts            Day-of-year issue number and "No. 042" formatting
   assets/
-    fonts/              DSans.ttf, DMono.ttf, DType.otf (extracted from the mockup)
+    fonts/              DSans.ttf, DMono.ttf, DType.otf
     images/             plate.webp (machine photo), struts.webp (overlay drawn above sheets)
 ```
 
@@ -116,11 +115,11 @@ At most 5 sheets stay in the DOM.
   | Colors | `bg-paper`, `text-ink`, `bg-plum`, `hover:bg-plum-hover`, `text-violet`, `text-muted`, `text-muted-soft` |
   | Fonts | `font-sans` (DM Sans), `font-mono` (Anonymous Pro), `font-type` (TeX Gyre Cursor) |
 
-- Arbitrary values (`text-[clamp(...)]`, `tracking-[.14em]`) are fine when you are matching the mockup exactly.
+- Arbitrary values (`text-[clamp(...)]`, `tracking-[.14em]`) are fine when a design value needs to be exact.
 - Positions and sizes in stage px are set as inline `style` from `geometry.ts` constants, not as Tailwind classes, so the numbers have a single source.
 - The engine assigns Tailwind classes to the DOM nodes it creates (in `engine.ts`). Tailwind 4 auto-detects classes in `.ts` files, so keep those class strings **complete literals**. Never build one dynamically, such as `` `w-[${n}px]` ``.
 - Font family names `DSans`, `DMono` and `DType` are referenced by name in canvas code (`x.font = '26px DType, monospace'`), so don't rename them. The scene waits on `document.fonts.load(...)` before drawing, so canvas text never renders in a fallback font.
-- Mobile breakpoint: the mockup used `max-width: 640px`. Here that is written mobile-first, as the base style plus `sm:` overrides.
+- Mobile breakpoint: 640 px, written mobile-first as the base style plus `sm:` overrides.
 
 ## Accessibility
 
@@ -130,15 +129,12 @@ At most 5 sheets stay in the DOM.
 
 ## Gotchas
 
-- `docs/mockup/*.html` is about 260 KB of base64. Don't read it whole; strip the `base64,...` runs first, for example: `sed -E 's/base64,[A-Za-z0-9+\/=]{100,}/base64,<STRIPPED>/g'`.
 - Headless Chrome screenshots driven by virtual time (`--virtual-time-budget`) do **not** advance `requestAnimationFrame`, so prints never appear to finish. Verify animations in a real browser or with Playwright using real waits.
 - Headless Chrome enforces a minimum window width of about 500 px, so screenshots at "390 px" look cropped. That comes from the tool, not the layout.
-- The footer credit (name and email) comes from the mockup and lives in `CONFIG.credit`. Change it only if asked.
+- The footer credit (name and email) lives in `CONFIG.credit`. Change it only if asked.
 
 ## Fonts and licenses
 
 - DM Sans: SIL OFL
 - Anonymous Pro: SIL OFL
 - TeX Gyre Cursor: GUST Font License
-
-All three were extracted unchanged from the mockup.

@@ -48,7 +48,6 @@ src/
   ditto/           Rendering engine: animation loop, geometry, canvas textures
   lib/             Advice API client and issue numbering
   assets/          Fonts and machine images
-docs/mockup/       Original HTML design prototype
 ```
 
 Contributors and coding agents should read [`AGENTS.md`](AGENTS.md) for architecture details and conventions.

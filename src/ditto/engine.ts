@@ -17,7 +17,12 @@ const TAU = Math.PI * 2
 const TRAY_IN = [11, 8] as const // tray size in inches, for honest rotations
 const SW = 8.5 / TRAY_IN[0]
 const SL = 5.5 / TRAY_IN[1]
-const LEAD_START = 1.04
+/**
+ * Starts with the front edge (and the solid part of its shadow) just behind the
+ * roller line in SHEETS_CLIP, so the sheet slides out from under it instead of
+ * popping in. The front edge is fully hidden from about 1.37.
+ */
+const LEAD_START = 1.4
 const LEAD_END = 0.055
 const MAX_SHEETS = 5
 
